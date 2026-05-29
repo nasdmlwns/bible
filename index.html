@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOSPEL VERITAS | The Eternal Word Collection</title>
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f3f3f3;
+            --gray-200: #eeeeee;
+            --gray-300: #cccccc;
+            --gray-800: #333333;
+            --accent: #007bff;
+            --gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --silver: linear-gradient(135deg, #707070, #e0e0e0, #8d8d8d, #ffffff, #9d9d9d);
+            --hologram: linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .header-top {
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 950;
+            letter-spacing: -1.5px;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        nav {
+            padding: 0 40px;
+            display: flex;
+            gap: 35px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        nav::-webkit-scrollbar { display: none; }
+
+        .nav-item {
+            padding: 15px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #666;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-item.active {
+            color: var(--black);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--black);
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .category-title {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--black);
+            display: inline-block;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 60px 30px;
+        }
+
+        /* Product Card */
+        .product-card {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .cover-container {
+            width: 100%;
+            aspect-ratio: 3/4.2;
+            background: #f9f9f9;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.02);
+            perspective: 1200px;
+        }
+
+        /* Standard Bible Cover Designs */
+        .bible-cover {
+            width: 75%;
+            height: 85%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 25px;
+            color: white;
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.25);
+            border-radius: 4px 15px 15px 4px;
+            align-items: center;
+            transform: rotateY(-20deg) rotateX(5deg);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .product-card:hover .bible-cover {
+            transform: rotateY(-5deg) rotateX(2deg);
+            box-shadow: 30px 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .cross-icon {
+            font-size: 4.5rem; /* Increased size */
+            margin-top: 15px;
+            font-weight: 300;
+            opacity: 0.95;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        /* Cute Bible Cover Designs */
+        .bible-cover.cute {
+            width: 80%;
+            height: 85%;
+            border-radius: 30px;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: rotateY(0deg) scale(0.95);
+        }
+
+        .product-card:hover .bible-cover.cute {
+            transform: scale(1.02);
+        }
+
+        .bible-cover.cute .cross-icon {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 3.5rem;
+        }
+
+        .cover-emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+        }
+
+        .bible-cover::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: rgba(0,0,0,0.25);
+            border-radius: 3px;
+        }
+
+        .bible-cover.cute::before { display: none; }
+
+        .cover-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-top: auto;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .bible-cover.cute .cover-title {
+            margin-top: 0;
+            color: inherit;
+            text-shadow: none;
+        }
+
+        .cover-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 8px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Advanced Design Variations */
+        .design-minimal { background: #1c2833; }
+        .design-luxury { background: #000; border: 2px solid #d4af37; box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); }
+        .design-pastel { background: #d5e1df; color: #445a58; }
+        .design-vibrant { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .design-nature { background: #3e4a3d; }
+        .design-modern { background: #ffffff; color: #111; border: 8px solid #111; }
+        .design-leather { background: #3d2b1f; background-image: url('https://www.transparenttextures.com/patterns/leather.png'); }
+        
+        .design-gold-foil { background: var(--gold); color: #2c1e12; }
+        .design-gold-foil .cross-icon { color: #2c1e12; opacity: 0.8; }
+        
+        .design-hologram { 
+            background: linear-gradient(135deg, #b2fefa, #fbc7d4);
+            background-size: 400% 400%;
+            animation: holoShift 5s ease infinite;
+            color: #333;
+        }
+        @keyframes holoShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .design-wood { background: #5d4037; background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 20px); }
+        
+        .design-galaxy { background: #000 url('https://www.transparenttextures.com/patterns/stardust.png'); }
+        .design-sunset { background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .design-iridescent {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            box-shadow: inset 0 0 100px rgba(255,255,255,0.5);
+            color: #2c3e50;
+        }
+
+        /* Cute Design Variations */
+        .design-berry { background: #ff9a9e; color: #fff; }
+        .design-sky { background: #a1c4fd; color: #fff; }
+        .design-lemon { background: #fdfcfb; color: #f9d423; border: 4px dashed #f9d423 !important; }
+        .design-mint { background: #84fab0; color: #2c3e50; }
+        .design-lavender { background: #a18cd1; color: #fff; }
+
+        .product-info .brand {
+            font-size: 11px;
+            font-weight: 800;
+            color: #999;
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .product-info .name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            height: 50px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .price { font-weight: 900; font-size: 19px; }
+        .discount { color: #ff0000; font-weight: 900; font-size: 16px; margin-left: 12px; background: #ffebeb; padding: 2px 6px; border-radius: 4px;}
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 10px;
+            background: #000;
+            color: #fff;
+            margin-top: 15px;
+            font-weight: 800;
+            border-radius: 2px;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            margin-top: 150px;
+            padding: 100px 40px;
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .footer-logo { font-size: 24px; font-weight: 900; margin-bottom: 20px; }
+        .footer-info { font-size: 13px; opacity: 0.5; max-width: 600px; margin: 0 auto; line-height: 2; }
+
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr 1fr; gap: 30px 15px; }
+            main { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="logo">GOSPEL VERITAS</div>
+            <div style="font-size: 12px; font-weight: 800; letter-spacing: 2px; border: 1px solid #000; padding: 8px 15px; cursor: pointer;">MEMBERSHIP</div>
+        </div>
+        <nav id="category-nav">
+            <div class="nav-item active" data-cat="all">Collection</div>
+            <div class="nav-item" data-cat="premium">Premium</div>
+            <div class="nav-item" data-cat="easy">Simple</div>
+            <div class="nav-item" data-cat="picture">Kids</div>
+            <div class="nav-item" data-cat="big">Large Print</div>
+            <div class="nav-item" data-cat="mini">Pocket</div>
+            <div class="nav-item" data-cat="lang">Global</div>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="category-title" id="display-title">The Archive</h2>
+        <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">GOSPEL VERITAS</div>
+        <p class="footer-info">
+            Spreading the Truth and the Gospel through beautiful craftsmanship. 
+            Curating the finest editions of the Word for a life of purpose.
+            <br>&copy; 2026 GOSPEL VERITAS. ETERNAL LEGACY.
+        </p>
+    </footer>
+
+    <script>
+        const products = [];
+        
+        const categories = ['premium', 'easy', 'big', 'mini', 'lang'];
+        const brands = ['HERITAGE', 'VERITY', 'GLORIA', 'LUMEN', 'ARCHIVE', 'ETERNAL', 'SCRIPTOR'];
+        const designs = [
+            'design-minimal', 'design-luxury', 'design-pastel', 'design-vibrant', 
+            'design-nature', 'design-modern', 'design-leather', 'design-gold-foil',
+            'design-hologram', 'design-wood', 'design-galaxy', 'design-sunset', 'design-iridescent'
+        ];
+        const cuteDesigns = ['design-berry', 'design-sky', 'design-lemon', 'design-mint', 'design-lavender'];
+        const emojis = ['🌟', '🎨', '🌈', '🍦', '🍓', '🍀', '🦋', '🧸', '🎈', '👼', '🕊️', '👑'];
+        const prefixes = ['The Holy', 'Daily', 'Eternal', 'Golden', 'Modern', 'Minimal', 'Classic', 'Royal', 'Serene', 'Pure'];
+        const suffixes = ['Edition', 'Legacy', 'Archive', 'Collection', 'Volume', 'Masterpiece', 'Veritas'];
+
+        // Generate 100 products
+        for (let i = 1; i <= 100; i++) {
+            const isPicture = Math.random() > 0.8;
+            const cat = isPicture ? 'picture' : categories[Math.floor(Math.random() * categories.length)];
+            const brand = brands[Math.floor(Math.random() * brands.length)];
+            const design = isPicture ? cuteDesigns[Math.floor(Math.random() * cuteDesigns.length)] : designs[Math.floor(Math.random() * designs.length)];
+            
+            let name = `${prefixes[Math.floor(Math.random() * prefixes.length)]} ${suffixes[Math.floor(Math.random() * suffixes.length)]} No.${i}`;
+            if (isPicture) name = `Little Believer: ${emojis[Math.floor(Math.random() * emojis.length)]} Vol.${i}`;
+            if (cat === 'lang') name = `Global Veritas: ${['KOR', 'ENG', 'JPN', 'CHN', 'FRA', 'GER'][Math.floor(Math.random() * 6)]}`;
+
+            products.push({
+                id: i,
+                cat: cat,
+                name: name,
+                price: (Math.floor(Math.random() * 10) + 2) * 10000 + (Math.random() > 0.5 ? 5000 : 0),
+                design: design,
+                brand: brand,
+                emoji: isPicture ? emojis[Math.floor(Math.random() * emojis.length)] : null,
+                isNew: Math.random() > 0.8
+            });
+        }
+
+        const grid = document.getElementById('product-grid');
+        const navItems = document.querySelectorAll('.nav-item');
+        const displayTitle = document.getElementById('display-title');
+
+        function renderProducts(filter = 'all') {
+            grid.innerHTML = '';
+            const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+            
+            filtered.forEach(p => {
+                const isCute = p.cat === 'picture';
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                let coverContent = '';
+                if(isCute) {
+                    coverContent = `
+                        <div class="bible-cover cute ${p.design}">
+                            <div class="cross-icon">†</div>
+                            <div class="cover-emoji">${p.emoji}</div>
+                            <div class="cover-title">MY BIBLE</div>
+                        </div>
+                    `;
+                } else {
+                    let langText = 'HOLY BIBLE';
+                    if(p.name.includes('CHN')) langText = '聖經';
+                    if(p.name.includes('JPN')) langText = '聖書';
+                    
+                    coverContent = `
+                        <div class="bible-cover ${p.design}">
+                            <div class="cross-icon">†</div>
+                            <div class="cover-title">${langText}</div>
+                            <div class="cover-subtitle">${p.brand}</div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="cover-container">${coverContent}</div>
+                    <div class="product-info">
+                        <div class="brand">${p.brand} ${p.isNew ? '<span style="color:red; margin-left:5px;">• NEW</span>' : ''}</div>
+                        <div class="name">${p.name}</div>
+                        <div class="price-row">
+                            <span class="price">${p.price.toLocaleString()}원</span>
+                            ${p.id % 7 === 0 ? '<span class="discount">OFF</span>' : ''}
+                        </div>
+                        <div class="tag">${p.cat.toUpperCase()}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                displayTitle.innerText = item.innerText;
+                renderProducts(item.getAttribute('data-cat'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        renderProducts();
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>
